@@ -3,6 +3,7 @@
 import { useExpenses } from '@/hooks/useExpenses';
 import { calculateExpenseSummary } from '@/utils/analytics';
 import { formatCurrency } from '@/utils/formatting';
+import { exportToCSV } from '@/utils/export';
 import SummaryCard from '@/components/dashboard/SummaryCard';
 import CategoryChart from '@/components/dashboard/CategoryChart';
 import RecentExpenses from '@/components/dashboard/RecentExpenses';
@@ -11,6 +12,10 @@ import { Button } from '@/components/ui/Button';
 const Dashboard = () => {
   const { expenses, loading } = useExpenses();
   const summary = calculateExpenseSummary(expenses);
+
+  const handleExportData = () => {
+    exportToCSV(expenses);
+  };
 
   if (loading) {
     return (
@@ -27,15 +32,22 @@ const Dashboard = () => {
         <div>
           <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
           <p className="text-gray-600 mt-2">
-            {expenses.length === 0 
+            {expenses.length === 0
               ? "Welcome to your expense tracker! Start by adding your first expense."
               : "Overview of your spending habits and financial insights"
             }
           </p>
         </div>
-        <Button onClick={() => window.location.href = '/add'}>
-          Add Expense
-        </Button>
+        <div className="flex gap-3">
+          {expenses.length > 0 && (
+            <Button variant="outline" onClick={handleExportData}>
+              Export Data
+            </Button>
+          )}
+          <Button onClick={() => window.location.href = '/add'}>
+            Add Expense
+          </Button>
+        </div>
       </div>
 
       {expenses.length === 0 ? (
