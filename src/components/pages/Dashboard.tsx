@@ -7,6 +7,7 @@ import SummaryCard from '@/components/dashboard/SummaryCard';
 import CategoryChart from '@/components/dashboard/CategoryChart';
 import RecentExpenses from '@/components/dashboard/RecentExpenses';
 import { Button } from '@/components/ui/Button';
+import CloudExportHub from '@/components/export/CloudExportHub';
 
 const Dashboard = () => {
   const { expenses, loading } = useExpenses();
@@ -94,8 +95,13 @@ const Dashboard = () => {
               categoryTotals={summary.categoryTotals}
               totalAmount={summary.totalExpenses}
             />
-            
+
             <RecentExpenses expenses={expenses} />
+          </div>
+
+          {/* Cloud Export Hub - Version 3 */}
+          <div className="mt-8 border-t-4 border-blue-500 pt-8">
+            <CloudExportHub />
           </div>
         </>
       )}
